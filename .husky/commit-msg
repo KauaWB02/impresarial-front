@@ -1,4 +1,10 @@
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
 
-npx --no -- commitlint --edit "$1"
+echo "🔍 Validando mensagem de commit..."
+npx --no -- commitlint --edit "$1" || {
+  echo ""
+  echo "❌ Commit inválido."
+  echo "👉 Use o padrão: feat(escopo): descrição"
+  echo "👉 Exemplo: feat(auth): adicionar login"
+  exit 1
+}
