@@ -1,0 +1,35 @@
+/* Botão habilitado */
+.p-button.custom-button-enabled,
+.p-button.custom-button-enabled:enabled,
+button.p-button.custom-button-enabled {
+  background-color: #ff8000 !important;
+  border-color: #cc6600 !important;
+  color: white !important;
+}
+
+.p-button.custom-button-enabled:hover,
+.p-button.custom-button-enabled:enabled:hover,
+button.p-button.custom-button-enabled:hover {
+  background-color: #cc6600 !important;
+  border-color: #cc6600 !important;
+}
+
+/* Botão desabilitado */
+.p-button.custom-button-disabled,
+.p-button.custom-button-disabled:disabled,
+button.p-button.custom-button-disabled:disabled {
+  background-color: #94a3b8 !important;
+  border-color: #94a3b8 !important;
+  color: white !important;
+  cursor: not-allowed !important;
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+}
+
+.p-button.custom-button-disabled:focus,
+.p-button.custom-button-disabled:active,
+.p-button.custom-button-disabled:enabled:focus,
+.p-button.custom-button-disabled:enabled:active {
+  box-shadow: none !important;
+  outline: none !important;
+}

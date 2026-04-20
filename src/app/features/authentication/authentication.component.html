@@ -1,0 +1,66 @@
+<section
+  class="min-h-screen bg-neutral-100 flex items-center justify-center px-4"
+>
+  <div
+    class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 border border-neutral-200"
+  >
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-primary-700">Sistema de Estoque</h1>
+      <p class="text-neutral-500 mt-2">Acesse sua conta</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-6">
+      <!-- CPF -->
+      <div class="flex flex-col gap-2">
+        <label for="cpf" class="text-sm font-medium text-neutral-600"> CPF </label>
+
+        <input
+          id="cpf"
+          pInputText
+          formControlName="cpf"
+          inputmode="numeric"
+          maxlength="14"
+          autocomplete="off"
+          (input)="onCpfInput($event)"
+          class="w-full !border-neutral-300 focus:!border-primary-500 focus:!ring-2 focus:!ring-primary-200"
+        />
+
+        @if (form.get('cpf')?.invalid && form.get('cpf')?.touched) {
+          <small class="text-danger-500"> CPF obrigatório (mínimo 11 números) </small>
+        }
+      </div>
+
+      <!-- Senha -->
+      <div class="flex flex-col gap-2">
+        <label for="password" class="text-sm font-medium text-neutral-600"> Senha </label>
+
+        <p-password
+          inputId="password"
+          formControlName="password"
+          [toggleMask]="true"
+          autocomplete="off"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        />
+
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <small class="text-danger-500">
+            Senha obrigatória (mínimo 6 caracteres)
+          </small>
+        }
+      </div>
+
+      <!-- Botão -->
+      <p-button
+        type="submit"
+        label="Entrar"
+        [disabled]="form.invalid"
+        [styleClass]="
+          form.valid
+            ? 'w-full rounded-none !bg-secondary-500 !border-secondary-600 !text-white hover:!bg-secondary-600 hover:!border-secondary-600'
+            : 'w-full rounded-none !bg-neutral-400 !border-neutral-400 !text-white !cursor-not-allowed opacity-60'
+        "
+      ></p-button>
+    </form>
+  </div>
+</section>

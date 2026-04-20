@@ -3,20 +3,26 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./features/welcome/welcome.component').then(
-        (m) => m.WelcomeComponent,
-      ),
-  },
-  {
-    path: 'dashboard',
-    loadComponent: () =>
-      import('./features/dashboard/dashboard-placeholder.component').then(
-        (m) => m.DashboardPlaceholderComponent,
-      ),
+    children: [
+      {
+        path: 'login',
+        loadComponent: () =>
+          import('./features/authentication/authentication.component').then(
+            (m) => m.AuthenticationComponent,
+          ),
+      },
+      // {
+      //   path: 'dashboard',
+
+      // }
+      {
+        path: '**',
+        redirectTo: '/login',
+      },
+    ],
   },
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: '/login',
   },
 ];
